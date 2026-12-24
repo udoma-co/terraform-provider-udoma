@@ -19,6 +19,8 @@ var _ MappedNullable = &RentDetails{}
 
 // RentDetails Contract terms about the rent
 type RentDetails struct {
+	// Monthly rent due day: 0 means unspecified, -1 means the last day of the month, and 1 through 31 select a calendar day. Days beyond the end of a month resolve to that month's last day. Omitted or null values preserve the current setting on update; send 0 to clear it.
+	RentDueDay NullableInt64 `json:"rent_due_day,omitempty"`
 	// Whether the tenancy is taxed or not
 	Taxable  *bool         `json:"taxable,omitempty"`
 	RentType *RentTypeEnum `json:"rent_type,omitempty"`
@@ -45,6 +47,49 @@ func NewRentDetails() *RentDetails {
 func NewRentDetailsWithDefaults() *RentDetails {
 	this := RentDetails{}
 	return &this
+}
+
+// GetRentDueDay returns the RentDueDay field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *RentDetails) GetRentDueDay() int64 {
+	if o == nil || IsNil(o.RentDueDay.Get()) {
+		var ret int64
+		return ret
+	}
+	return *o.RentDueDay.Get()
+}
+
+// GetRentDueDayOk returns a tuple with the RentDueDay field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *RentDetails) GetRentDueDayOk() (*int64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.RentDueDay.Get(), o.RentDueDay.IsSet()
+}
+
+// HasRentDueDay returns a boolean if a field has been set.
+func (o *RentDetails) HasRentDueDay() bool {
+	if o != nil && o.RentDueDay.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetRentDueDay gets a reference to the given NullableInt64 and assigns it to the RentDueDay field.
+func (o *RentDetails) SetRentDueDay(v int64) {
+	o.RentDueDay.Set(&v)
+}
+
+// SetRentDueDayNil sets the value for RentDueDay to be an explicit nil
+func (o *RentDetails) SetRentDueDayNil() {
+	o.RentDueDay.Set(nil)
+}
+
+// UnsetRentDueDay ensures that no value is present for RentDueDay, not even an explicit nil
+func (o *RentDetails) UnsetRentDueDay() {
+	o.RentDueDay.Unset()
 }
 
 // GetTaxable returns the Taxable field value if set, zero value otherwise.
@@ -217,6 +262,9 @@ func (o RentDetails) MarshalJSON() ([]byte, error) {
 
 func (o RentDetails) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if o.RentDueDay.IsSet() {
+		toSerialize["rent_due_day"] = o.RentDueDay.Get()
+	}
 	if !IsNil(o.Taxable) {
 		toSerialize["taxable"] = o.Taxable
 	}

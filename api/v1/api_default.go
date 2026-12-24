@@ -3732,6 +3732,8 @@ func (r ApiCreateBankConnectionRequest) Execute() (*CreateBankConnectionResponse
 /*
 CreateBankConnection Create a new bank connection
 
+Returns the link to the bank provider's web form. For an existing, completed connection the form renews the consent of the same connection (reconnect).
+
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@param accountID unique generated ID of a bank account
 	@return ApiCreateBankConnectionRequest
@@ -30805,6 +30807,308 @@ func (a *DefaultAPIService) GetOwnershipExecute(r ApiGetOwnershipRequest) (*Owne
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type ApiGetPhoneBotConfigRequest struct {
+	ctx         context.Context
+	ApiService  *DefaultAPIService
+	phoneNumber string
+}
+
+func (r ApiGetPhoneBotConfigRequest) Execute() (*PhoneBotConfig, *http.Response, error) {
+	return r.ApiService.GetPhoneBotConfigExecute(r)
+}
+
+/*
+GetPhoneBotConfig Get the phone bot of a phone number
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param phoneNumber the digits of the phone number, without \"+\" or spaces, e.g. 4921112345678
+	@return ApiGetPhoneBotConfigRequest
+*/
+func (a *DefaultAPIService) GetPhoneBotConfig(ctx context.Context, phoneNumber string) ApiGetPhoneBotConfigRequest {
+	return ApiGetPhoneBotConfigRequest{
+		ApiService:  a,
+		ctx:         ctx,
+		phoneNumber: phoneNumber,
+	}
+}
+
+// Execute executes the request
+//
+//	@return PhoneBotConfig
+func (a *DefaultAPIService) GetPhoneBotConfigExecute(r ApiGetPhoneBotConfigRequest) (*PhoneBotConfig, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *PhoneBotConfig
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DefaultAPIService.GetPhoneBotConfig")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/phone-bot/config/{phoneNumber}"
+	localVarPath = strings.Replace(localVarPath, "{"+"phoneNumber"+"}", url.PathEscape(parameterValueToString(r.phoneNumber, "phoneNumber")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiGetPhoneBotConfigsRequest struct {
+	ctx        context.Context
+	ApiService *DefaultAPIService
+}
+
+func (r ApiGetPhoneBotConfigsRequest) Execute() ([]PhoneBotConfig, *http.Response, error) {
+	return r.ApiService.GetPhoneBotConfigsExecute(r)
+}
+
+/*
+GetPhoneBotConfigs Get the phone bots of the account
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiGetPhoneBotConfigsRequest
+*/
+func (a *DefaultAPIService) GetPhoneBotConfigs(ctx context.Context) ApiGetPhoneBotConfigsRequest {
+	return ApiGetPhoneBotConfigsRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return []PhoneBotConfig
+func (a *DefaultAPIService) GetPhoneBotConfigsExecute(r ApiGetPhoneBotConfigsRequest) ([]PhoneBotConfig, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue []PhoneBotConfig
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DefaultAPIService.GetPhoneBotConfigs")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/phone-bot/configs"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiGetPhoneBotUsageRequest struct {
+	ctx         context.Context
+	ApiService  *DefaultAPIService
+	phoneNumber string
+}
+
+func (r ApiGetPhoneBotUsageRequest) Execute() ([]PhoneBotMonthlyUsage, *http.Response, error) {
+	return r.ApiService.GetPhoneBotUsageExecute(r)
+}
+
+/*
+GetPhoneBotUsage Get the monthly usage of a phone number, latest month first
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param phoneNumber the digits of the phone number, without \"+\" or spaces, e.g. 4921112345678
+	@return ApiGetPhoneBotUsageRequest
+*/
+func (a *DefaultAPIService) GetPhoneBotUsage(ctx context.Context, phoneNumber string) ApiGetPhoneBotUsageRequest {
+	return ApiGetPhoneBotUsageRequest{
+		ApiService:  a,
+		ctx:         ctx,
+		phoneNumber: phoneNumber,
+	}
+}
+
+// Execute executes the request
+//
+//	@return []PhoneBotMonthlyUsage
+func (a *DefaultAPIService) GetPhoneBotUsageExecute(r ApiGetPhoneBotUsageRequest) ([]PhoneBotMonthlyUsage, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodGet
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue []PhoneBotMonthlyUsage
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DefaultAPIService.GetPhoneBotUsage")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/phone-bot/config/{phoneNumber}/usage"
+	localVarPath = strings.Replace(localVarPath, "{"+"phoneNumber"+"}", url.PathEscape(parameterValueToString(r.phoneNumber, "phoneNumber")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ApiGetPriceIndexPointRequest struct {
 	ctx                         context.Context
 	ApiService                  *DefaultAPIService
@@ -37525,6 +37829,106 @@ func (a *DefaultAPIService) LinkHandoverPropertyExecute(r ApiLinkHandoverPropert
 	localVarPath := localBasePath + "/property-handovers/handovers/{handoverID}/property/{propID}/link"
 	localVarPath = strings.Replace(localVarPath, "{"+"handoverID"+"}", url.PathEscape(parameterValueToString(r.handoverID, "handoverID")), -1)
 	localVarPath = strings.Replace(localVarPath, "{"+"propID"+"}", url.PathEscape(parameterValueToString(r.propID, "propID")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiManageBankConnectionsRequest struct {
+	ctx        context.Context
+	ApiService *DefaultAPIService
+}
+
+func (r ApiManageBankConnectionsRequest) Execute() (*ManageBankConnectionsResponse, *http.Response, error) {
+	return r.ApiService.ManageBankConnectionsExecute(r)
+}
+
+/*
+ManageBankConnections Manage all bank connections
+
+Returns the link to the bank provider's web form listing all bank connections of the account, so the user can reconnect several of them at once. Requires at least one completed bank connection.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiManageBankConnectionsRequest
+*/
+func (a *DefaultAPIService) ManageBankConnections(ctx context.Context) ApiManageBankConnectionsRequest {
+	return ApiManageBankConnectionsRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return ManageBankConnectionsResponse
+func (a *DefaultAPIService) ManageBankConnectionsExecute(r ApiManageBankConnectionsRequest) (*ManageBankConnectionsResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ManageBankConnectionsResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DefaultAPIService.ManageBankConnections")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/bank-connections/manage"
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -50970,6 +51374,119 @@ func (a *DefaultAPIService) QueryOwnershipsExecute(r ApiQueryOwnershipsRequest) 
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type ApiQueryPhoneBotCallsRequest struct {
+	ctx                       context.Context
+	ApiService                *DefaultAPIService
+	phoneNumber               string
+	queryPhoneBotCallsRequest *QueryPhoneBotCallsRequest
+}
+
+func (r ApiQueryPhoneBotCallsRequest) QueryPhoneBotCallsRequest(queryPhoneBotCallsRequest QueryPhoneBotCallsRequest) ApiQueryPhoneBotCallsRequest {
+	r.queryPhoneBotCallsRequest = &queryPhoneBotCallsRequest
+	return r
+}
+
+func (r ApiQueryPhoneBotCallsRequest) Execute() (*QueryPhoneBotCallsResponse, *http.Response, error) {
+	return r.ApiService.QueryPhoneBotCallsExecute(r)
+}
+
+/*
+QueryPhoneBotCalls Query the calls to a phone number, latest first
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param phoneNumber the digits of the phone number, without \"+\" or spaces, e.g. 4921112345678
+	@return ApiQueryPhoneBotCallsRequest
+*/
+func (a *DefaultAPIService) QueryPhoneBotCalls(ctx context.Context, phoneNumber string) ApiQueryPhoneBotCallsRequest {
+	return ApiQueryPhoneBotCallsRequest{
+		ApiService:  a,
+		ctx:         ctx,
+		phoneNumber: phoneNumber,
+	}
+}
+
+// Execute executes the request
+//
+//	@return QueryPhoneBotCallsResponse
+func (a *DefaultAPIService) QueryPhoneBotCallsExecute(r ApiQueryPhoneBotCallsRequest) (*QueryPhoneBotCallsResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *QueryPhoneBotCallsResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DefaultAPIService.QueryPhoneBotCalls")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/phone-bot/config/{phoneNumber}/calls"
+	localVarPath = strings.Replace(localVarPath, "{"+"phoneNumber"+"}", url.PathEscape(parameterValueToString(r.phoneNumber, "phoneNumber")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.queryPhoneBotCallsRequest == nil {
+		return localVarReturnValue, nil, reportError("queryPhoneBotCallsRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.queryPhoneBotCallsRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ApiQueryPropertiesRequest struct {
 	ctx                    context.Context
 	ApiService             *DefaultAPIService
@@ -62353,6 +62870,119 @@ func (a *DefaultAPIService) UpdateOwnershipExecute(r ApiUpdateOwnershipRequest) 
 	}
 	// body params
 	localVarPostBody = r.createOrUpdateOwnershipRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ApiUpdatePhoneBotConfigRequest struct {
+	ctx                         context.Context
+	ApiService                  *DefaultAPIService
+	phoneNumber                 string
+	updatePhoneBotConfigRequest *UpdatePhoneBotConfigRequest
+}
+
+func (r ApiUpdatePhoneBotConfigRequest) UpdatePhoneBotConfigRequest(updatePhoneBotConfigRequest UpdatePhoneBotConfigRequest) ApiUpdatePhoneBotConfigRequest {
+	r.updatePhoneBotConfigRequest = &updatePhoneBotConfigRequest
+	return r
+}
+
+func (r ApiUpdatePhoneBotConfigRequest) Execute() (*PhoneBotConfig, *http.Response, error) {
+	return r.ApiService.UpdatePhoneBotConfigExecute(r)
+}
+
+/*
+UpdatePhoneBotConfig Update the skills of the phone bot of a phone number
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@param phoneNumber the digits of the phone number, without \"+\" or spaces, e.g. 4921112345678
+	@return ApiUpdatePhoneBotConfigRequest
+*/
+func (a *DefaultAPIService) UpdatePhoneBotConfig(ctx context.Context, phoneNumber string) ApiUpdatePhoneBotConfigRequest {
+	return ApiUpdatePhoneBotConfigRequest{
+		ApiService:  a,
+		ctx:         ctx,
+		phoneNumber: phoneNumber,
+	}
+}
+
+// Execute executes the request
+//
+//	@return PhoneBotConfig
+func (a *DefaultAPIService) UpdatePhoneBotConfigExecute(r ApiUpdatePhoneBotConfigRequest) (*PhoneBotConfig, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPut
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *PhoneBotConfig
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DefaultAPIService.UpdatePhoneBotConfig")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/phone-bot/config/{phoneNumber}"
+	localVarPath = strings.Replace(localVarPath, "{"+"phoneNumber"+"}", url.PathEscape(parameterValueToString(r.phoneNumber, "phoneNumber")), -1)
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.updatePhoneBotConfigRequest == nil {
+		return localVarReturnValue, nil, reportError("updatePhoneBotConfigRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.updatePhoneBotConfigRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

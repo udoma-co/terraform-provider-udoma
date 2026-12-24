@@ -20,14 +20,12 @@ type InvoiceDataMapperEntrypointEnum string
 
 // List of InvoiceDataMapperEntrypointEnum
 const (
-	INVOICEDATAMAPPERENTRYPOINTENUM_RAW_DATA                InvoiceDataMapperEntrypointEnum = "RAW_DATA"
 	INVOICEDATAMAPPERENTRYPOINTENUM_AFTER_EXTRACT_DOCUMENTS InvoiceDataMapperEntrypointEnum = "AFTER_EXTRACT_DOCUMENTS"
 	INVOICEDATAMAPPERENTRYPOINTENUM_AFTER_PROCESS_DOCUMENTS InvoiceDataMapperEntrypointEnum = "AFTER_PROCESS_DOCUMENTS"
 )
 
 // All allowed values of InvoiceDataMapperEntrypointEnum enum
 var AllowedInvoiceDataMapperEntrypointEnumEnumValues = []InvoiceDataMapperEntrypointEnum{
-	"RAW_DATA",
 	"AFTER_EXTRACT_DOCUMENTS",
 	"AFTER_PROCESS_DOCUMENTS",
 }

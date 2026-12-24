@@ -26,6 +26,8 @@ const (
 	FORMINPUTTYPE_BOOLEAN               FormInputType = "boolean"
 	FORMINPUTTYPE_SINGLE_SELECT         FormInputType = "single_select"
 	FORMINPUTTYPE_MULTI_SELECT          FormInputType = "multi_select"
+	FORMINPUTTYPE_SINGLE_ROW_SELECT     FormInputType = "single_row_select"
+	FORMINPUTTYPE_MULTI_ROW_SELECT      FormInputType = "multi_row_select"
 	FORMINPUTTYPE_SUGGESTION            FormInputType = "suggestion"
 	FORMINPUTTYPE_FILE                  FormInputType = "file"
 	FORMINPUTTYPE_ID_UPLOAD             FormInputType = "id_upload"
@@ -55,6 +57,8 @@ var AllowedFormInputTypeEnumValues = []FormInputType{
 	"boolean",
 	"single_select",
 	"multi_select",
+	"single_row_select",
+	"multi_row_select",
 	"suggestion",
 	"file",
 	"id_upload",

@@ -27,6 +27,8 @@ type QueryBankAccountsResponse struct {
 	Total        *int32        `json:"total,omitempty"`
 	// total number of bank accounts matching the query, ignoring limit and offset
 	TotalCount *int64 `json:"total_count,omitempty"`
+	// Whether a bank connection of the account has an expired or revoked consent, also among the bank accounts the query doesn't return.
+	InactiveBankConsents *bool `json:"inactive_bank_consents,omitempty"`
 }
 
 // NewQueryBankAccountsResponse instantiates a new QueryBankAccountsResponse object
@@ -206,6 +208,38 @@ func (o *QueryBankAccountsResponse) SetTotalCount(v int64) {
 	o.TotalCount = &v
 }
 
+// GetInactiveBankConsents returns the InactiveBankConsents field value if set, zero value otherwise.
+func (o *QueryBankAccountsResponse) GetInactiveBankConsents() bool {
+	if o == nil || IsNil(o.InactiveBankConsents) {
+		var ret bool
+		return ret
+	}
+	return *o.InactiveBankConsents
+}
+
+// GetInactiveBankConsentsOk returns a tuple with the InactiveBankConsents field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *QueryBankAccountsResponse) GetInactiveBankConsentsOk() (*bool, bool) {
+	if o == nil || IsNil(o.InactiveBankConsents) {
+		return nil, false
+	}
+	return o.InactiveBankConsents, true
+}
+
+// HasInactiveBankConsents returns a boolean if a field has been set.
+func (o *QueryBankAccountsResponse) HasInactiveBankConsents() bool {
+	if o != nil && !IsNil(o.InactiveBankConsents) {
+		return true
+	}
+
+	return false
+}
+
+// SetInactiveBankConsents gets a reference to the given bool and assigns it to the InactiveBankConsents field.
+func (o *QueryBankAccountsResponse) SetInactiveBankConsents(v bool) {
+	o.InactiveBankConsents = &v
+}
+
 func (o QueryBankAccountsResponse) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -230,6 +264,9 @@ func (o QueryBankAccountsResponse) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.TotalCount) {
 		toSerialize["total_count"] = o.TotalCount
+	}
+	if !IsNil(o.InactiveBankConsents) {
+		toSerialize["inactive_bank_consents"] = o.InactiveBankConsents
 	}
 	return toSerialize, nil
 }
