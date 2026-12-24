@@ -67,6 +67,7 @@ Optional:
 - `propagate_changes` (Boolean) If true, changes to the input will be propagated to event listeners for the custom form.
 - `readonly` (Boolean) If true, the user will not be able to change the value of this input
 - `required` (Boolean) If true, the user will be required to provide a valid value for this input
+- `source_group` (String) The ID of the repeat group whose rows can be selected. Required for (and only used by) inputs of type single_row_select and multi_row_select. The group must have a subtitle, which is used to label the rows, and must not be nested in another repeat group.
 - `target` (String) Optional attribute name to use when exporting the value of this input. If not set, the ID will be used.
 - `tooltip` (Map of String) Optional tooltip to be displayed next to the label (hover or click on icon). This is useful for providing additional information to the user.
 - `view_label` (Map of String) Optional label to be displayed when viewing the input field (e.g. 'Name'). This is useful when the label is not suitable to be displayed in a view.

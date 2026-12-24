@@ -22,8 +22,11 @@ type GetBankConnectionResponse struct {
 	// The bank connection ID
 	Id *string `json:"id,omitempty"`
 	// The name of the bank (from the associated bank account)
-	BankName *string                   `json:"bank_name,omitempty"`
-	Status   *BankConnectionStatusEnum `json:"status,omitempty"`
+	BankName      *string                          `json:"bank_name,omitempty"`
+	Status        *BankConnectionStatusEnum        `json:"status,omitempty"`
+	ConsentStatus *BankConnectionConsentStatusEnum `json:"consent_status,omitempty"`
+	// The Unix timestamp (ms) the consent expires at. Omitted when unknown or when the consent doesn't expire.
+	ConsentExpiresAt *int64 `json:"consent_expires_at,omitempty"`
 }
 
 // NewGetBankConnectionResponse instantiates a new GetBankConnectionResponse object
@@ -139,6 +142,70 @@ func (o *GetBankConnectionResponse) SetStatus(v BankConnectionStatusEnum) {
 	o.Status = &v
 }
 
+// GetConsentStatus returns the ConsentStatus field value if set, zero value otherwise.
+func (o *GetBankConnectionResponse) GetConsentStatus() BankConnectionConsentStatusEnum {
+	if o == nil || IsNil(o.ConsentStatus) {
+		var ret BankConnectionConsentStatusEnum
+		return ret
+	}
+	return *o.ConsentStatus
+}
+
+// GetConsentStatusOk returns a tuple with the ConsentStatus field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GetBankConnectionResponse) GetConsentStatusOk() (*BankConnectionConsentStatusEnum, bool) {
+	if o == nil || IsNil(o.ConsentStatus) {
+		return nil, false
+	}
+	return o.ConsentStatus, true
+}
+
+// HasConsentStatus returns a boolean if a field has been set.
+func (o *GetBankConnectionResponse) HasConsentStatus() bool {
+	if o != nil && !IsNil(o.ConsentStatus) {
+		return true
+	}
+
+	return false
+}
+
+// SetConsentStatus gets a reference to the given BankConnectionConsentStatusEnum and assigns it to the ConsentStatus field.
+func (o *GetBankConnectionResponse) SetConsentStatus(v BankConnectionConsentStatusEnum) {
+	o.ConsentStatus = &v
+}
+
+// GetConsentExpiresAt returns the ConsentExpiresAt field value if set, zero value otherwise.
+func (o *GetBankConnectionResponse) GetConsentExpiresAt() int64 {
+	if o == nil || IsNil(o.ConsentExpiresAt) {
+		var ret int64
+		return ret
+	}
+	return *o.ConsentExpiresAt
+}
+
+// GetConsentExpiresAtOk returns a tuple with the ConsentExpiresAt field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *GetBankConnectionResponse) GetConsentExpiresAtOk() (*int64, bool) {
+	if o == nil || IsNil(o.ConsentExpiresAt) {
+		return nil, false
+	}
+	return o.ConsentExpiresAt, true
+}
+
+// HasConsentExpiresAt returns a boolean if a field has been set.
+func (o *GetBankConnectionResponse) HasConsentExpiresAt() bool {
+	if o != nil && !IsNil(o.ConsentExpiresAt) {
+		return true
+	}
+
+	return false
+}
+
+// SetConsentExpiresAt gets a reference to the given int64 and assigns it to the ConsentExpiresAt field.
+func (o *GetBankConnectionResponse) SetConsentExpiresAt(v int64) {
+	o.ConsentExpiresAt = &v
+}
+
 func (o GetBankConnectionResponse) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -157,6 +224,12 @@ func (o GetBankConnectionResponse) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Status) {
 		toSerialize["status"] = o.Status
+	}
+	if !IsNil(o.ConsentStatus) {
+		toSerialize["consent_status"] = o.ConsentStatus
+	}
+	if !IsNil(o.ConsentExpiresAt) {
+		toSerialize["consent_expires_at"] = o.ConsentExpiresAt
 	}
 	return toSerialize, nil
 }

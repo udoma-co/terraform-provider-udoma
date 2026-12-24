@@ -111,6 +111,7 @@ type CustomFormInputModel struct {
 	Ephemeral        types.Bool                 `tfsdk:"ephemeral"`
 	PropagateChanges types.Bool                 `tfsdk:"propagate_changes"`
 	Target           types.String               `tfsdk:"target"`
+	SourceGroup      types.String               `tfsdk:"source_group"`
 	Attributes       types.Map                  `tfsdk:"attributes"`
 	Items            []CustomFormInputItemModel `tfsdk:"items"`
 	DisplayCondition *DisplayConditionModel     `tfsdk:"display_condition"`
@@ -267,6 +268,12 @@ func customFormInputNestedSchema() schema.NestedAttributeObject {
 				Optional: true,
 				Description: "Optional attribute name to use when exporting the value of this input. If " +
 					"not set, the ID will be used.",
+			},
+			"source_group": schema.StringAttribute{
+				Optional: true,
+				Description: "The ID of the repeat group whose rows can be selected. Required for (and only " +
+					"used by) inputs of type single_row_select and multi_row_select. The group must have a " +
+					"subtitle, which is used to label the rows, and must not be nested in another repeat group.",
 			},
 			"type": schema.StringAttribute{
 				Required: true,
@@ -625,6 +632,7 @@ func (input *CustomFormInputModel) toApiRequest() *v1.FormInput {
 		Ephemeral:        input.Ephemeral.ValueBoolPointer(),
 		PropagateChanges: input.PropagateChanges.ValueBoolPointer(),
 		Target:           input.Target.ValueStringPointer(),
+		SourceGroup:      input.SourceGroup.ValueStringPointer(),
 		Items:            items,
 	}
 
@@ -708,6 +716,9 @@ func (input *CustomFormInputModel) fromApiResponse(resp *v1.FormInput) (diags di
 	}
 	if resp.Target != nil {
 		input.Target = types.StringValue(*resp.Target)
+	}
+	if resp.SourceGroup != nil {
+		input.SourceGroup = types.StringValue(*resp.SourceGroup)
 	}
 
 	if resp.Attributes != nil {

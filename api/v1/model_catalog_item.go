@@ -39,6 +39,10 @@ type CatalogItem struct {
 	Dependencies []string `json:"dependencies,omitempty"`
 	// A list of patch definitions that can be applied to the original catalog item.  These patches can be used to override certain attributes of the catalog item  for this subscription.
 	Patches []CatalogItemPatchDefinition `json:"patches,omitempty"`
+	// Display name of the source entity, when available. Computed by getCatalogItem and queryCatalogItems only.
+	Name *string `json:"name,omitempty"`
+	// Whether the current account owns or has effective catalog access to this item. Computed by getCatalogItem and queryCatalogItems; omitted when false in those responses. Not computed by createCatalogItem or updateCatalogItem; retrieve the item to check availability.
+	Available *bool `json:"available,omitempty"`
 }
 
 type _CatalogItem CatalogItem
@@ -352,6 +356,70 @@ func (o *CatalogItem) SetPatches(v []CatalogItemPatchDefinition) {
 	o.Patches = v
 }
 
+// GetName returns the Name field value if set, zero value otherwise.
+func (o *CatalogItem) GetName() string {
+	if o == nil || IsNil(o.Name) {
+		var ret string
+		return ret
+	}
+	return *o.Name
+}
+
+// GetNameOk returns a tuple with the Name field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CatalogItem) GetNameOk() (*string, bool) {
+	if o == nil || IsNil(o.Name) {
+		return nil, false
+	}
+	return o.Name, true
+}
+
+// HasName returns a boolean if a field has been set.
+func (o *CatalogItem) HasName() bool {
+	if o != nil && !IsNil(o.Name) {
+		return true
+	}
+
+	return false
+}
+
+// SetName gets a reference to the given string and assigns it to the Name field.
+func (o *CatalogItem) SetName(v string) {
+	o.Name = &v
+}
+
+// GetAvailable returns the Available field value if set, zero value otherwise.
+func (o *CatalogItem) GetAvailable() bool {
+	if o == nil || IsNil(o.Available) {
+		var ret bool
+		return ret
+	}
+	return *o.Available
+}
+
+// GetAvailableOk returns a tuple with the Available field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CatalogItem) GetAvailableOk() (*bool, bool) {
+	if o == nil || IsNil(o.Available) {
+		return nil, false
+	}
+	return o.Available, true
+}
+
+// HasAvailable returns a boolean if a field has been set.
+func (o *CatalogItem) HasAvailable() bool {
+	if o != nil && !IsNil(o.Available) {
+		return true
+	}
+
+	return false
+}
+
+// SetAvailable gets a reference to the given bool and assigns it to the Available field.
+func (o *CatalogItem) SetAvailable(v bool) {
+	o.Available = &v
+}
+
 func (o CatalogItem) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -383,6 +451,12 @@ func (o CatalogItem) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Patches) {
 		toSerialize["patches"] = o.Patches
+	}
+	if !IsNil(o.Name) {
+		toSerialize["name"] = o.Name
+	}
+	if !IsNil(o.Available) {
+		toSerialize["available"] = o.Available
 	}
 	return toSerialize, nil
 }

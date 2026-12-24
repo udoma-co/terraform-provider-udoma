@@ -380,6 +380,9 @@ Class | Method | HTTP request | Description
 *DefaultAPI* | [**GetNumberOfInteractionsForCases**](docs/DefaultAPI.md#getnumberofinteractionsforcases) | **Post** /cases/stats/interactions | Query the interactions of the cases for the current user
 *DefaultAPI* | [**GetOrder**](docs/DefaultAPI.md#getorder) | **Get** /order/{orderID} | Get the order with the given ID
 *DefaultAPI* | [**GetOwnership**](docs/DefaultAPI.md#getownership) | **Get** /ownership/{ownershipID} | Get ownership details
+*DefaultAPI* | [**GetPhoneBotConfig**](docs/DefaultAPI.md#getphonebotconfig) | **Get** /phone-bot/config/{phoneNumber} | Get the phone bot of a phone number
+*DefaultAPI* | [**GetPhoneBotConfigs**](docs/DefaultAPI.md#getphonebotconfigs) | **Get** /phone-bot/configs | Get the phone bots of the account
+*DefaultAPI* | [**GetPhoneBotUsage**](docs/DefaultAPI.md#getphonebotusage) | **Get** /phone-bot/config/{phoneNumber}/usage | Get the monthly usage of a phone number, latest month first
 *DefaultAPI* | [**GetPriceIndexPoint**](docs/DefaultAPI.md#getpriceindexpoint) | **Post** /price-index | Get the PriceIndexPoint
 *DefaultAPI* | [**GetPropertiesByIDs**](docs/DefaultAPI.md#getpropertiesbyids) | **Post** /property/batch-get | Get properties by IDs
 *DefaultAPI* | [**GetProperty**](docs/DefaultAPI.md#getproperty) | **Get** /properties/{propID} | Get property details
@@ -445,6 +448,7 @@ Class | Method | HTTP request | Description
 *DefaultAPI* | [**LinkAppointmentProperty**](docs/DefaultAPI.md#linkappointmentproperty) | **Post** /calendar/appointments/entry/{entryID}/property/{propID}/link | Link a property to an appointment
 *DefaultAPI* | [**LinkCaseProperty**](docs/DefaultAPI.md#linkcaseproperty) | **Post** /case/{caseID}/property/{propID}/link | Link a property to a case
 *DefaultAPI* | [**LinkHandoverProperty**](docs/DefaultAPI.md#linkhandoverproperty) | **Post** /property-handovers/handovers/{handoverID}/property/{propID}/link | Link a property to a finalized handover
+*DefaultAPI* | [**ManageBankConnections**](docs/DefaultAPI.md#managebankconnections) | **Post** /bank-connections/manage | Manage all bank connections
 *DefaultAPI* | [**MarkInvoiceAsPaid**](docs/DefaultAPI.md#markinvoiceaspaid) | **Post** /invoice/{invoiceID}/mark-paid | Mark invoice as paid
 *DefaultAPI* | [**MarkInvoicesAsPaid**](docs/DefaultAPI.md#markinvoicesaspaid) | **Post** /invoices/batch/mark-paid | Mark multiple invoices as paid
 *DefaultAPI* | [**MoveAppointment**](docs/DefaultAPI.md#moveappointment) | **Post** /calendar/appointments/entry/{entryID}/move | Move an appointment to another free slot
@@ -565,6 +569,7 @@ Class | Method | HTTP request | Description
 *DefaultAPI* | [**QueryOrders**](docs/DefaultAPI.md#queryorders) | **Post** /orders | Query orders
 *DefaultAPI* | [**QueryOrdersForSourceRef**](docs/DefaultAPI.md#queryordersforsourceref) | **Get** /orders/by-source/{refID} | Get the orders created for the given entity
 *DefaultAPI* | [**QueryOwnerships**](docs/DefaultAPI.md#queryownerships) | **Post** /ownerships | Query ownerships
+*DefaultAPI* | [**QueryPhoneBotCalls**](docs/DefaultAPI.md#queryphonebotcalls) | **Post** /phone-bot/config/{phoneNumber}/calls | Query the calls to a phone number, latest first
 *DefaultAPI* | [**QueryProperties**](docs/DefaultAPI.md#queryproperties) | **Post** /properties | Query properties
 *DefaultAPI* | [**QueryPropertyDeclarations**](docs/DefaultAPI.md#querypropertydeclarations) | **Post** /property-declarations/query | Query property declarations of condominium ownership
 *DefaultAPI* | [**QueryPropertyFiscalYears**](docs/DefaultAPI.md#querypropertyfiscalyears) | **Get** /properties/{propID}/fiscal-years | List fiscal years for a property
@@ -669,6 +674,7 @@ Class | Method | HTTP request | Description
 *DefaultAPI* | [**UpdateNotification**](docs/DefaultAPI.md#updatenotification) | **Put** /notification/{notificationName} | Update notification
 *DefaultAPI* | [**UpdateOrderStatus**](docs/DefaultAPI.md#updateorderstatus) | **Post** /order/{orderID}/status | Update the status of the order
 *DefaultAPI* | [**UpdateOwnership**](docs/DefaultAPI.md#updateownership) | **Put** /ownership/{ownershipID} | Update ownership
+*DefaultAPI* | [**UpdatePhoneBotConfig**](docs/DefaultAPI.md#updatephonebotconfig) | **Put** /phone-bot/config/{phoneNumber} | Update the skills of the phone bot of a phone number
 *DefaultAPI* | [**UpdateProperty**](docs/DefaultAPI.md#updateproperty) | **Put** /properties/{propID} | Update property
 *DefaultAPI* | [**UpdatePropertyDeclaration**](docs/DefaultAPI.md#updatepropertydeclaration) | **Put** /property-declarations/{declarationID} | Update property declaration of condominium ownership
 *DefaultAPI* | [**UpdatePropertyFiscalYear**](docs/DefaultAPI.md#updatepropertyfiscalyear) | **Put** /property-fiscal-years/{fiscalYearID} | Update a fiscal year for a property
@@ -810,6 +816,7 @@ Class | Method | HTTP request | Description
  - [BankAccountAutoBookingConfig](docs/BankAccountAutoBookingConfig.md)
  - [BankAccountAutoBookingRule](docs/BankAccountAutoBookingRule.md)
  - [BankAccountCategoryEnum](docs/BankAccountCategoryEnum.md)
+ - [BankConnectionConsentStatusEnum](docs/BankConnectionConsentStatusEnum.md)
  - [BankConnectionStatusEnum](docs/BankConnectionStatusEnum.md)
  - [BankConnectionTransactionImportTypeEnum](docs/BankConnectionTransactionImportTypeEnum.md)
  - [BankDetails](docs/BankDetails.md)
@@ -1163,6 +1170,7 @@ Class | Method | HTTP request | Description
  - [ListingRoom](docs/ListingRoom.md)
  - [LogRequest](docs/LogRequest.md)
  - [MailStatusResponse](docs/MailStatusResponse.md)
+ - [ManageBankConnectionsResponse](docs/ManageBankConnectionsResponse.md)
  - [ManagementModeTypeEnum](docs/ManagementModeTypeEnum.md)
  - [MandatoryMessage](docs/MandatoryMessage.md)
  - [MeasurementUnitEnum](docs/MeasurementUnitEnum.md)
@@ -1207,6 +1215,10 @@ Class | Method | HTTP request | Description
  - [OwnershipTenant](docs/OwnershipTenant.md)
  - [OwnershipTrackingModeEnum](docs/OwnershipTrackingModeEnum.md)
  - [PatchFormat](docs/PatchFormat.md)
+ - [PhoneBotCall](docs/PhoneBotCall.md)
+ - [PhoneBotConfig](docs/PhoneBotConfig.md)
+ - [PhoneBotMonthlyUsage](docs/PhoneBotMonthlyUsage.md)
+ - [PhoneBotSkillsPartial](docs/PhoneBotSkillsPartial.md)
  - [PreviewDataImportRequest](docs/PreviewDataImportRequest.md)
  - [PriceIndexPoint](docs/PriceIndexPoint.md)
  - [PriceIndexPointQueryRequest](docs/PriceIndexPointQueryRequest.md)
@@ -1354,6 +1366,8 @@ Class | Method | HTTP request | Description
  - [QueryOrdersResponse](docs/QueryOrdersResponse.md)
  - [QueryOwnershipsRequest](docs/QueryOwnershipsRequest.md)
  - [QueryOwnershipsResponse](docs/QueryOwnershipsResponse.md)
+ - [QueryPhoneBotCallsRequest](docs/QueryPhoneBotCallsRequest.md)
+ - [QueryPhoneBotCallsResponse](docs/QueryPhoneBotCallsResponse.md)
  - [QueryPropertiesRequest](docs/QueryPropertiesRequest.md)
  - [QueryPropertiesResponse](docs/QueryPropertiesResponse.md)
  - [QueryPropertyDeclarationsRequest](docs/QueryPropertyDeclarationsRequest.md)
@@ -1468,6 +1482,7 @@ Class | Method | HTTP request | Description
  - [UpdateNotificationRequest](docs/UpdateNotificationRequest.md)
  - [UpdateOrderStatusRequest](docs/UpdateOrderStatusRequest.md)
  - [UpdateOwnershipOccupancyRequest](docs/UpdateOwnershipOccupancyRequest.md)
+ - [UpdatePhoneBotConfigRequest](docs/UpdatePhoneBotConfigRequest.md)
  - [UpdatePropertyServiceProvidersRequest](docs/UpdatePropertyServiceProvidersRequest.md)
  - [UpdateServiceProviderPropertiesRequest](docs/UpdateServiceProviderPropertiesRequest.md)
  - [UpdateTenancyRequest](docs/UpdateTenancyRequest.md)

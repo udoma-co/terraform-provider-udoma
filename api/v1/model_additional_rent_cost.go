@@ -19,7 +19,9 @@ var _ MappedNullable = &AdditionalRentCost{}
 
 // AdditionalRentCost Additional costs that are not part of the rent, but are paid by the tenant, e.g. garage rent, parking space rent, etc.
 type AdditionalRentCost struct {
-	// The name of the cost, e.g. \"garage\"
+	// Revenue type ID (from POST /revenue-types) of an account-owned or subscribed revenue type with scope \"tenancy\" and a system default other than RENT and OPERATING_COSTS (they have their own fields rent and incidentals). Optional in the schema because legacy free-text charges omit it; enforced by the backend on write (400 Bad Request when missing, inaccessible or not allowed for new or modified charges).
+	RevenueTypeRef *string `json:"revenue_type_ref,omitempty"`
+	// Display name of the cost, e.g. \"garage\". Populated from the referenced revenue type for categorized charges; preserved as free text for legacy charges without a revenue_type_ref.
 	Name *string `json:"name,omitempty"`
 	// The monthly amount due
 	Amount *float64 `json:"amount,omitempty"`
@@ -40,6 +42,38 @@ func NewAdditionalRentCost() *AdditionalRentCost {
 func NewAdditionalRentCostWithDefaults() *AdditionalRentCost {
 	this := AdditionalRentCost{}
 	return &this
+}
+
+// GetRevenueTypeRef returns the RevenueTypeRef field value if set, zero value otherwise.
+func (o *AdditionalRentCost) GetRevenueTypeRef() string {
+	if o == nil || IsNil(o.RevenueTypeRef) {
+		var ret string
+		return ret
+	}
+	return *o.RevenueTypeRef
+}
+
+// GetRevenueTypeRefOk returns a tuple with the RevenueTypeRef field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *AdditionalRentCost) GetRevenueTypeRefOk() (*string, bool) {
+	if o == nil || IsNil(o.RevenueTypeRef) {
+		return nil, false
+	}
+	return o.RevenueTypeRef, true
+}
+
+// HasRevenueTypeRef returns a boolean if a field has been set.
+func (o *AdditionalRentCost) HasRevenueTypeRef() bool {
+	if o != nil && !IsNil(o.RevenueTypeRef) {
+		return true
+	}
+
+	return false
+}
+
+// SetRevenueTypeRef gets a reference to the given string and assigns it to the RevenueTypeRef field.
+func (o *AdditionalRentCost) SetRevenueTypeRef(v string) {
+	o.RevenueTypeRef = &v
 }
 
 // GetName returns the Name field value if set, zero value otherwise.
@@ -116,6 +150,9 @@ func (o AdditionalRentCost) MarshalJSON() ([]byte, error) {
 
 func (o AdditionalRentCost) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.RevenueTypeRef) {
+		toSerialize["revenue_type_ref"] = o.RevenueTypeRef
+	}
 	if !IsNil(o.Name) {
 		toSerialize["name"] = o.Name
 	}

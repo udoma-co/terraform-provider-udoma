@@ -1,0 +1,52 @@
+package provider
+
+import (
+	"encoding/json"
+	"testing"
+
+	"github.com/hashicorp/terraform-plugin-framework/types"
+	v1 "gitlab.com/zestlabs-io/udoma/terraform-provider-udoma/api/v1"
+)
+
+func TestCustomFormInputSourceGroupRoundTrip(t *testing.T) {
+	for _, inputType := range []v1.FormInputType{
+		v1.FORMINPUTTYPE_SINGLE_ROW_SELECT,
+		v1.FORMINPUTTYPE_MULTI_ROW_SELECT,
+	} {
+		t.Run(string(inputType), func(t *testing.T) {
+			model := NewCustomFormInputNull()
+			model.ID = types.StringValue("tenants_moving_out")
+			model.Type = types.StringValue(string(inputType))
+			model.SourceGroup = types.StringValue("current_tenants")
+
+			body, err := json.Marshal(model.toApiRequest())
+			if err != nil {
+				t.Fatalf("could not serialize input: %v", err)
+			}
+
+			var resp v1.FormInput
+			if err := json.Unmarshal(body, &resp); err != nil {
+				t.Fatalf("could not parse input: %v", err)
+			}
+
+			got := NewCustomFormInputNull()
+			if diags := got.fromApiResponse(&resp); diags.HasError() {
+				t.Fatalf("fromApiResponse returned diagnostics: %v", diags.Errors())
+			}
+			if !got.Type.Equal(model.Type) || !got.SourceGroup.Equal(model.SourceGroup) {
+				t.Fatalf("expected %v / %v, got %v / %v", model.Type, model.SourceGroup, got.Type, got.SourceGroup)
+			}
+		})
+	}
+}
+
+func TestCustomFormInputWithoutSourceGroupStaysNull(t *testing.T) {
+	input := NewCustomFormInputNull()
+	resp := &v1.FormInput{Id: "test", Type: v1.FORMINPUTTYPE_TEXT}
+	if diags := input.fromApiResponse(resp); diags.HasError() {
+		t.Fatalf("fromApiResponse returned diagnostics: %v", diags.Errors())
+	}
+	if !input.SourceGroup.IsNull() {
+		t.Fatalf("expected source_group to be null, got %v", input.SourceGroup)
+	}
+}

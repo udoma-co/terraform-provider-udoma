@@ -47,9 +47,10 @@ type BankAccount struct {
 	Categories []BankAccountCategoryEnum `json:"categories,omitempty"`
 	Cadence    BalanceCadenceEnum        `json:"cadence"`
 	// An external identifier for the bank account, e.g. provided by the bank
-	ExternalBankId    *string                          `json:"external_bank_id,omitempty"`
-	AutoImportConfig  *BankTransactionAutoImportConfig `json:"auto_import_config,omitempty"`
-	AutoBookingConfig *BankAccountAutoBookingConfig    `json:"auto_booking_config,omitempty"`
+	ExternalBankId          *string                          `json:"external_bank_id,omitempty"`
+	AutoImportConfig        *BankTransactionAutoImportConfig `json:"auto_import_config,omitempty"`
+	AutoBookingConfig       *BankAccountAutoBookingConfig    `json:"auto_booking_config,omitempty"`
+	ConnectionConsentStatus *BankConnectionConsentStatusEnum `json:"connection_consent_status,omitempty"`
 }
 
 type _BankAccount BankAccount
@@ -541,6 +542,38 @@ func (o *BankAccount) SetAutoBookingConfig(v BankAccountAutoBookingConfig) {
 	o.AutoBookingConfig = &v
 }
 
+// GetConnectionConsentStatus returns the ConnectionConsentStatus field value if set, zero value otherwise.
+func (o *BankAccount) GetConnectionConsentStatus() BankConnectionConsentStatusEnum {
+	if o == nil || IsNil(o.ConnectionConsentStatus) {
+		var ret BankConnectionConsentStatusEnum
+		return ret
+	}
+	return *o.ConnectionConsentStatus
+}
+
+// GetConnectionConsentStatusOk returns a tuple with the ConnectionConsentStatus field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *BankAccount) GetConnectionConsentStatusOk() (*BankConnectionConsentStatusEnum, bool) {
+	if o == nil || IsNil(o.ConnectionConsentStatus) {
+		return nil, false
+	}
+	return o.ConnectionConsentStatus, true
+}
+
+// HasConnectionConsentStatus returns a boolean if a field has been set.
+func (o *BankAccount) HasConnectionConsentStatus() bool {
+	if o != nil && !IsNil(o.ConnectionConsentStatus) {
+		return true
+	}
+
+	return false
+}
+
+// SetConnectionConsentStatus gets a reference to the given BankConnectionConsentStatusEnum and assigns it to the ConnectionConsentStatus field.
+func (o *BankAccount) SetConnectionConsentStatus(v BankConnectionConsentStatusEnum) {
+	o.ConnectionConsentStatus = &v
+}
+
 func (o BankAccount) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -586,6 +619,9 @@ func (o BankAccount) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.AutoBookingConfig) {
 		toSerialize["auto_booking_config"] = o.AutoBookingConfig
+	}
+	if !IsNil(o.ConnectionConsentStatus) {
+		toSerialize["connection_consent_status"] = o.ConnectionConsentStatus
 	}
 	return toSerialize, nil
 }
