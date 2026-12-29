@@ -2,8 +2,10 @@ package provider
 
 import (
 	"encoding/json"
+	"reflect"
 	"testing"
 
+	"github.com/hashicorp/terraform-plugin-framework/attr"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	v1 "gitlab.com/zestlabs-io/udoma/terraform-provider-udoma/api/v1"
 )
@@ -48,5 +50,37 @@ func TestCustomFormInputWithoutSourceGroupStaysNull(t *testing.T) {
 	}
 	if !input.SourceGroup.IsNull() {
 		t.Fatalf("expected source_group to be null, got %v", input.SourceGroup)
+	}
+}
+
+func TestCustomFormActionsRoundTrip(t *testing.T) {
+	model := CustomFormModel{
+		Layout: []CustomFormItemModel{{
+			RefID:   types.StringValue("copy_reporter"),
+			RefType: types.StringValue(string(v1.FORMITEMTYPE_ACTION)),
+		}},
+		Action: []CustomFormActionModel{{
+			ID:         types.StringValue("copy_reporter"),
+			Label:      types.MapValueMust(types.StringType, map[string]attr.Value{"en": types.StringValue("Copy")}),
+			Expression: types.StringValue("({ name: data.reporter.first_name })"),
+		}},
+	}
+
+	body, err := json.Marshal(model.toApiRequest())
+	if err != nil {
+		t.Fatalf("could not serialize form: %v", err)
+	}
+
+	var resp v1.CustomForm
+	if err := json.Unmarshal(body, &resp); err != nil {
+		t.Fatalf("could not parse form: %v", err)
+	}
+
+	var got CustomFormModel
+	if diags := got.fromApiResponse(&resp); diags.HasError() {
+		t.Fatalf("fromApiResponse returned diagnostics: %v", diags.Errors())
+	}
+	if !reflect.DeepEqual(got, model) {
+		t.Fatalf("expected %v, got %v", model, got)
 	}
 }
