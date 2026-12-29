@@ -486,9 +486,9 @@ func (form *CustomFormModel) toApiRequest() v1.CustomForm {
 		validations[i] = *form.Validation[i].toApiRequest()
 	}
 
-	actions := make([]v1.FormAction, len(form.Action))
+	var actions []v1.FormAction
 	for i := range form.Action {
-		actions[i] = *form.Action[i].toApiRequest()
+		actions = append(actions, *form.Action[i].toApiRequest())
 	}
 
 	return v1.CustomForm{

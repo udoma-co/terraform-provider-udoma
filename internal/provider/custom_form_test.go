@@ -3,6 +3,7 @@ package provider
 import (
 	"encoding/json"
 	"reflect"
+	"strings"
 	"testing"
 
 	"github.com/hashicorp/terraform-plugin-framework/attr"
@@ -82,5 +83,17 @@ func TestCustomFormActionsRoundTrip(t *testing.T) {
 	}
 	if !reflect.DeepEqual(got, model) {
 		t.Fatalf("expected %v, got %v", model, got)
+	}
+}
+
+func TestCustomFormWithoutActionsOmitsThem(t *testing.T) {
+	for _, form := range []CustomFormModel{{}, {Action: []CustomFormActionModel{}}} {
+		body, err := json.Marshal(form.toApiRequest())
+		if err != nil {
+			t.Fatalf("could not serialize form: %v", err)
+		}
+		if strings.Contains(string(body), "actions") {
+			t.Fatalf("expected no actions, got %s", body)
+		}
 	}
 }
