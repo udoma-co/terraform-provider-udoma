@@ -48,6 +48,7 @@ Required:
 
 Optional:
 
+- `actions` (Attributes List) The buttons that run a script and put its result into the form (see [below for nested schema](#nestedatt--inputs--actions))
 - `groups` (Attributes List) The groups of inputs that will be displayed to the user (see [below for nested schema](#nestedatt--inputs--groups))
 - `validation` (Attributes List) The validations that will be performed on the data provided by the user (see [below for nested schema](#nestedatt--inputs--validation))
 
@@ -128,6 +129,16 @@ Required:
 
 - `ref_id` (String) The ID of the entity that will be referenced
 - `ref_type` (String) The type of the entity that will be referenced
+
+
+<a id="nestedatt--inputs--actions"></a>
+### Nested Schema for `inputs.actions`
+
+Required:
+
+- `expression` (String) a JS expression that gets the form data as `data` and returns an object with the values to change
+- `id` (String) the ID of the action, used to reference it in the form with the ref_type action
+- `label` (Map of String) the text of the button, a map of values, where the key is the language
 
 
 <a id="nestedatt--inputs--groups"></a>

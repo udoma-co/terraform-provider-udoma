@@ -20,9 +20,10 @@ type FormItemType string
 
 // List of FormItemType
 const (
-	FORMITEMTYPE_INPUT FormItemType = "input"
-	FORMITEMTYPE_GROUP FormItemType = "group"
-	FORMITEMTYPE_SLOT  FormItemType = "slot"
+	FORMITEMTYPE_INPUT  FormItemType = "input"
+	FORMITEMTYPE_GROUP  FormItemType = "group"
+	FORMITEMTYPE_SLOT   FormItemType = "slot"
+	FORMITEMTYPE_ACTION FormItemType = "action"
 )
 
 // All allowed values of FormItemType enum
@@ -30,6 +31,7 @@ var AllowedFormItemTypeEnumValues = []FormItemType{
 	"input",
 	"group",
 	"slot",
+	"action",
 }
 
 func (v *FormItemType) UnmarshalJSON(src []byte) error {

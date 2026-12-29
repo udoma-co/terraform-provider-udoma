@@ -16,6 +16,7 @@ type CustomFormModel struct {
 	Group      []CustomFormGroupModel      `tfsdk:"groups"`
 	Input      []CustomFormInputModel      `tfsdk:"inputs"`
 	Validation []CustomFormValidationModel `tfsdk:"validation"`
+	Action     []CustomFormActionModel     `tfsdk:"actions"`
 }
 
 type CustomFormItemModel struct {
@@ -130,6 +131,18 @@ type CustomFormValidationModel struct {
 	Message    types.Map    `tfsdk:"message"`
 }
 
+func NewCustomFormActionNull() CustomFormActionModel {
+	return CustomFormActionModel{
+		Label: basetypes.NewMapNull(types.StringType),
+	}
+}
+
+type CustomFormActionModel struct {
+	ID         types.String `tfsdk:"id"`
+	Label      types.Map    `tfsdk:"label"`
+	Expression types.String `tfsdk:"expression"`
+}
+
 func CustomFormNestedSchema() map[string]schema.Attribute {
 	return map[string]schema.Attribute{
 		"layout": schema.ListNestedAttribute{
@@ -151,6 +164,11 @@ func CustomFormNestedSchema() map[string]schema.Attribute {
 			Optional:     true,
 			NestedObject: customFormValidationNestedSchema(),
 			Description:  "The validations that will be performed on the data provided by the user",
+		},
+		"actions": schema.ListNestedAttribute{
+			Optional:     true,
+			NestedObject: customFormActionNestedSchema(),
+			Description:  "The buttons that run a script and put its result into the form",
 		},
 	}
 }
@@ -426,6 +444,26 @@ func customFormValidationNestedSchema() schema.NestedAttributeObject {
 	}
 }
 
+func customFormActionNestedSchema() schema.NestedAttributeObject {
+	return schema.NestedAttributeObject{
+		Attributes: map[string]schema.Attribute{
+			"id": schema.StringAttribute{
+				Required:    true,
+				Description: "the ID of the action, used to reference it in the form with the ref_type action",
+			},
+			"label": schema.MapAttribute{
+				Required:    true,
+				ElementType: types.StringType,
+				Description: "the text of the button, a map of values, where the key is the language",
+			},
+			"expression": schema.StringAttribute{
+				Required:    true,
+				Description: "a JS expression that gets the form data as `data` and returns an object with the values to change",
+			},
+		},
+	}
+}
+
 func (form *CustomFormModel) toApiRequest() v1.CustomForm {
 
 	layout := make([]v1.FormItem, len(form.Layout))
@@ -448,11 +486,17 @@ func (form *CustomFormModel) toApiRequest() v1.CustomForm {
 		validations[i] = *form.Validation[i].toApiRequest()
 	}
 
+	var actions []v1.FormAction
+	for i := range form.Action {
+		actions = append(actions, *form.Action[i].toApiRequest())
+	}
+
 	return v1.CustomForm{
 		Layout:      layout,
 		Groups:      groups,
 		Inputs:      inputs,
 		Validations: validations,
+		Actions:     actions,
 	}
 }
 
@@ -492,6 +536,17 @@ func (form *CustomFormModel) fromApiResponse(resp *v1.CustomForm) (diags diag.Di
 			form.Validation = append(form.Validation, NewCustomFormValidationNull())
 		}
 		moreDiags := form.Validation[i].fromApiResponse(&resp.Validations[i])
+		diags.Append(moreDiags...)
+		if diags.HasError() {
+			return
+		}
+	}
+
+	for i := range resp.Actions {
+		if len(form.Action) <= i {
+			form.Action = append(form.Action, NewCustomFormActionNull())
+		}
+		moreDiags := form.Action[i].fromApiResponse(&resp.Actions[i])
 		diags.Append(moreDiags...)
 		if diags.HasError() {
 			return
@@ -767,6 +822,28 @@ func (validation *CustomFormValidationModel) fromApiResponse(resp *v1.FormValida
 	validation.Expression = types.StringValue(resp.Expression)
 	validation.Target = types.StringValue(resp.Target)
 	validation.Message, diags = types.MapValue(types.StringType, message)
+
+	return
+}
+
+func (action *CustomFormActionModel) toApiRequest() *v1.FormAction {
+	return &v1.FormAction{
+		Id:         action.ID.ValueString(),
+		Label:      modelMapToStringMap(action.Label),
+		Expression: action.Expression.ValueString(),
+	}
+}
+
+func (action *CustomFormActionModel) fromApiResponse(resp *v1.FormAction) (diags diag.Diagnostics) {
+
+	label := make(map[string]attr.Value)
+	for key, value := range resp.Label {
+		label[key] = types.StringValue(value)
+	}
+
+	action.ID = types.StringValue(resp.Id)
+	action.Expression = types.StringValue(resp.Expression)
+	action.Label, diags = types.MapValue(types.StringType, label)
 
 	return
 }

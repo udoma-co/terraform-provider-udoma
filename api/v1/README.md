@@ -486,6 +486,7 @@ Class | Method | HTTP request | Description
 *DefaultAPI* | [**PublicGetListing**](docs/DefaultAPI.md#publicgetlisting) | **Get** /public/listing/{code} | Get public listing
 *DefaultAPI* | [**PublicGetManagerCompanyProfile**](docs/DefaultAPI.md#publicgetmanagercompanyprofile) | **Get** /public/profile/company/manager | Get the manager company details
 *DefaultAPI* | [**PublicJoinAppointment**](docs/DefaultAPI.md#publicjoinappointment) | **Post** /public/calendar/appointments/entry/{code}/join | Join an existing appointment
+*DefaultAPI* | [**PublicRunFormAction**](docs/DefaultAPI.md#publicrunformaction) | **Post** /public/form/action | Run an action of a custom form with the data provided by the user
 *DefaultAPI* | [**PublicSendChatbotMessage**](docs/DefaultAPI.md#publicsendchatbotmessage) | **Post** /public/chatbot/endpoint/{endpointID}/message | Send a message to the chatbot of the case reporting endpoint 
 *DefaultAPI* | [**PublicUpdateCase**](docs/DefaultAPI.md#publicupdatecase) | **Put** /public/case | Update case data
 *DefaultAPI* | [**PublicUpdateCaseStatus**](docs/DefaultAPI.md#publicupdatecasestatus) | **Post** /public/case/{caseID}/status | Add new case status
@@ -1094,6 +1095,9 @@ Class | Method | HTTP request | Description
  - [FinancialSubAccount](docs/FinancialSubAccount.md)
  - [FloatNumber](docs/FloatNumber.md)
  - [Form](docs/Form.md)
+ - [FormAction](docs/FormAction.md)
+ - [FormActionRequest](docs/FormActionRequest.md)
+ - [FormActionResponse](docs/FormActionResponse.md)
  - [FormGroup](docs/FormGroup.md)
  - [FormGroupType](docs/FormGroupType.md)
  - [FormInput](docs/FormInput.md)
