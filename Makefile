@@ -9,7 +9,7 @@ test:
 generate-client:
 	rm -rf gen && mkdir -p gen/
 	rm -rf api/v1 && mkdir -p api/v1/spec
-	cp ../api/*.yml api/v1/spec/
+	cp ../udoma/api/*.yml api/v1/spec/
 	docker run --rm \
 		-v "${PWD}/api/v1/spec:/local/api:ro" \
 		-v "${PWD}/gen:/local/gen" \

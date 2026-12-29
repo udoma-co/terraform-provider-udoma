@@ -29,6 +29,8 @@ type CustomForm struct {
 	Inputs []FormInput `json:"inputs"`
 	// the slots that will be used to display custom content in the form
 	Slots []FormSlot `json:"slots,omitempty"`
+	// buttons that run a script on the backend and put its result into the form (only available in case forms)
+	Actions []FormAction `json:"actions,omitempty"`
 	// the validations that will be performed on the data provided by the user
 	Validations []FormValidation `json:"validations,omitempty"`
 }
@@ -166,6 +168,38 @@ func (o *CustomForm) SetSlots(v []FormSlot) {
 	o.Slots = v
 }
 
+// GetActions returns the Actions field value if set, zero value otherwise.
+func (o *CustomForm) GetActions() []FormAction {
+	if o == nil || IsNil(o.Actions) {
+		var ret []FormAction
+		return ret
+	}
+	return o.Actions
+}
+
+// GetActionsOk returns a tuple with the Actions field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CustomForm) GetActionsOk() ([]FormAction, bool) {
+	if o == nil || IsNil(o.Actions) {
+		return nil, false
+	}
+	return o.Actions, true
+}
+
+// HasActions returns a boolean if a field has been set.
+func (o *CustomForm) HasActions() bool {
+	if o != nil && !IsNil(o.Actions) {
+		return true
+	}
+
+	return false
+}
+
+// SetActions gets a reference to the given []FormAction and assigns it to the Actions field.
+func (o *CustomForm) SetActions(v []FormAction) {
+	o.Actions = v
+}
+
 // GetValidations returns the Validations field value if set, zero value otherwise.
 func (o *CustomForm) GetValidations() []FormValidation {
 	if o == nil || IsNil(o.Validations) {
@@ -215,6 +249,9 @@ func (o CustomForm) ToMap() (map[string]interface{}, error) {
 	toSerialize["inputs"] = o.Inputs
 	if !IsNil(o.Slots) {
 		toSerialize["slots"] = o.Slots
+	}
+	if !IsNil(o.Actions) {
+		toSerialize["actions"] = o.Actions
 	}
 	if !IsNil(o.Validations) {
 		toSerialize["validations"] = o.Validations

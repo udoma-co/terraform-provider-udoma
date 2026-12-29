@@ -42190,6 +42190,127 @@ func (a *DefaultAPIService) PublicJoinAppointmentExecute(r ApiPublicJoinAppointm
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type ApiPublicRunFormActionRequest struct {
+	ctx               context.Context
+	ApiService        *DefaultAPIService
+	challenge         *string
+	formActionRequest *FormActionRequest
+}
+
+// A user challenge code (e.g. reCaptcha response), used for protection of public API endpoints against bots or other malicious actors. A challenge should only be used when posting data to the backend. For reading operations, the code parameter should be used. The content of the challenge can be one of reCaptcha, code, certificate and should be prefixed accordingly. The challenge can also be ommitted by registered users, as those will be validated against their session.
+func (r ApiPublicRunFormActionRequest) Challenge(challenge string) ApiPublicRunFormActionRequest {
+	r.challenge = &challenge
+	return r
+}
+
+// The action to run and the current form data
+func (r ApiPublicRunFormActionRequest) FormActionRequest(formActionRequest FormActionRequest) ApiPublicRunFormActionRequest {
+	r.formActionRequest = &formActionRequest
+	return r
+}
+
+func (r ApiPublicRunFormActionRequest) Execute() (*FormActionResponse, *http.Response, error) {
+	return r.ApiService.PublicRunFormActionExecute(r)
+}
+
+/*
+PublicRunFormAction Run an action of a custom form with the data provided by the user
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ApiPublicRunFormActionRequest
+*/
+func (a *DefaultAPIService) PublicRunFormAction(ctx context.Context) ApiPublicRunFormActionRequest {
+	return ApiPublicRunFormActionRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return FormActionResponse
+func (a *DefaultAPIService) PublicRunFormActionExecute(r ApiPublicRunFormActionRequest) (*FormActionResponse, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *FormActionResponse
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "DefaultAPIService.PublicRunFormAction")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/public/form/action"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.challenge == nil {
+		return localVarReturnValue, nil, reportError("challenge is required and must be specified")
+	}
+	if r.formActionRequest == nil {
+		return localVarReturnValue, nil, reportError("formActionRequest is required and must be specified")
+	}
+
+	parameterAddToHeaderOrQuery(localVarQueryParams, "challenge", r.challenge, "", "")
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.formActionRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ApiPublicSendChatbotMessageRequest struct {
 	ctx                       context.Context
 	ApiService                *DefaultAPIService

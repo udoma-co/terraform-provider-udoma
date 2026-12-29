@@ -2,7 +2,7 @@
 
 See `../AGENTS.md` for the workspace overview.
 
-- `api/v1` is the **generated** API client: `make generate-client` (Docker, reads `../api`).
+- `api/v1` is the **generated** API client: `make generate-client` (Docker, reads `../udoma/api`).
 - Resources in `internal/provider/*_resource.go`: a `…Model` struct with `tfsdk` tags,
   schema, `fromAPI` / `toAPIRequest`. Use the `omittable…Value` helpers from
   `helpers.go` for optional attributes so unset values stay null.
