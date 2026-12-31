@@ -64,6 +64,11 @@ func TestCustomFormActionsRoundTrip(t *testing.T) {
 			ID:         types.StringValue("copy_reporter"),
 			Label:      types.MapValueMust(types.StringType, map[string]attr.Value{"en": types.StringValue("Copy")}),
 			Expression: types.StringValue("({ name: data.reporter.first_name })"),
+		}, {
+			ID:         types.StringValue("fill_address"),
+			Label:      types.MapNull(types.StringType),
+			Expression: types.StringValue("({ address: data.property?.address ?? null })"),
+			Trigger:    types.StringValue("property"),
 		}},
 	}
 
@@ -95,5 +100,28 @@ func TestCustomFormWithoutActionsOmitsThem(t *testing.T) {
 		if strings.Contains(string(body), "actions") {
 			t.Fatalf("expected no actions, got %s", body)
 		}
+	}
+}
+
+func TestCustomFormActionOmittedFields(t *testing.T) {
+	emptyLabel := types.MapValueMust(types.StringType, map[string]attr.Value{})
+	label := types.MapValueMust(types.StringType, map[string]attr.Value{"en": types.StringValue("Copy")})
+
+	for name, tc := range map[string]struct {
+		label, wantLabel     types.Map
+		trigger, wantTrigger types.String
+	}{
+		"removed values become null": {label, types.MapNull(types.StringType), types.StringValue("property"), types.StringNull()},
+		"empty values stay empty":    {emptyLabel, emptyLabel, types.StringValue(""), types.StringValue("")},
+	} {
+		t.Run(name, func(t *testing.T) {
+			action := CustomFormActionModel{Label: tc.label, Trigger: tc.trigger}
+			if diags := action.fromApiResponse(&v1.FormAction{Id: "fill", Expression: "({})"}); diags.HasError() {
+				t.Fatalf("fromApiResponse returned diagnostics: %v", diags.Errors())
+			}
+			if !action.Label.Equal(tc.wantLabel) || !action.Trigger.Equal(tc.wantTrigger) {
+				t.Fatalf("expected label %v and trigger %v, got %v and %v", tc.wantLabel, tc.wantTrigger, action.Label, action.Trigger)
+			}
+		})
 	}
 }

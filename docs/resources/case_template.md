@@ -125,7 +125,7 @@ Required:
 
 Optional:
 
-- `actions` (Attributes List) The buttons that run a script and put its result into the form (see [below for nested schema](#nestedatt--config--status_config--feedback--form--actions))
+- `actions` (Attributes List) The scripts that put their result into the form, started by a button or by changing an input (see [below for nested schema](#nestedatt--config--status_config--feedback--form--actions))
 - `groups` (Attributes List) The groups of inputs that will be displayed to the user (see [below for nested schema](#nestedatt--config--status_config--feedback--form--groups))
 - `validation` (Attributes List) The validations that will be performed on the data provided by the user (see [below for nested schema](#nestedatt--config--status_config--feedback--form--validation))
 
@@ -214,8 +214,12 @@ Required:
 Required:
 
 - `expression` (String) a JS expression that gets the form data as `data` and returns an object with the values to change
-- `id` (String) the ID of the action, used to reference it in the form with the ref_type action
-- `label` (Map of String) the text of the button, a map of values, where the key is the language
+- `id` (String) the ID of the action, used to reference its button in the form with the ref_type action
+
+Optional:
+
+- `label` (Map of String) the text of the button, a map of values, where the key is the language. Required without a trigger
+- `trigger` (String) the ID of an input. If set, the action has no button and runs when the user changes this input. The input must not be in a repeat group and the action must not be placed in the form
 
 
 <a id="nestedatt--config--status_config--feedback--form--groups"></a>

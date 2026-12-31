@@ -19,14 +19,16 @@ import (
 // checks if the FormAction type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &FormAction{}
 
-// FormAction A button that sends the current form data to the backend, runs a script there and puts the result into the form. It has no value of its own. Can be placed in the layout, in sections and in pages.
+// FormAction Sends the current form data to the backend, runs a script there and puts the result into the form. It has no value of its own. Without a trigger it is a button that can be placed in the layout, in sections and in pages.
 type FormAction struct {
 	// the ID of the action, used to reference it in the form
 	Id string `json:"id"`
 	// a map of values, where the key and values are strings
-	Label map[string]string `json:"label"`
-	// a JS expression that gets the form data as `data` and returns an object with the values to change. Not included in public responses.
+	Label *map[string]string `json:"label,omitempty"`
+	// a JS expression that gets the form data as `data` and returns an object with the values to change. Empty in public responses.
 	Expression string `json:"expression"`
+	// the ID of an input. If set, the action has no button and runs when the user changes this input. The input must not be in a repeat group and the action must not be placed in the form.
+	Trigger *string `json:"trigger,omitempty"`
 }
 
 type _FormAction FormAction
@@ -35,10 +37,9 @@ type _FormAction FormAction
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewFormAction(id string, label map[string]string, expression string) *FormAction {
+func NewFormAction(id string, expression string) *FormAction {
 	this := FormAction{}
 	this.Id = id
-	this.Label = label
 	this.Expression = expression
 	return &this
 }
@@ -75,28 +76,36 @@ func (o *FormAction) SetId(v string) {
 	o.Id = v
 }
 
-// GetLabel returns the Label field value
+// GetLabel returns the Label field value if set, zero value otherwise.
 func (o *FormAction) GetLabel() map[string]string {
-	if o == nil {
+	if o == nil || IsNil(o.Label) {
 		var ret map[string]string
 		return ret
 	}
-
-	return o.Label
+	return *o.Label
 }
 
-// GetLabelOk returns a tuple with the Label field value
+// GetLabelOk returns a tuple with the Label field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *FormAction) GetLabelOk() (*map[string]string, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Label) {
 		return nil, false
 	}
-	return &o.Label, true
+	return o.Label, true
 }
 
-// SetLabel sets field value
+// HasLabel returns a boolean if a field has been set.
+func (o *FormAction) HasLabel() bool {
+	if o != nil && !IsNil(o.Label) {
+		return true
+	}
+
+	return false
+}
+
+// SetLabel gets a reference to the given map[string]string and assigns it to the Label field.
 func (o *FormAction) SetLabel(v map[string]string) {
-	o.Label = v
+	o.Label = &v
 }
 
 // GetExpression returns the Expression field value
@@ -123,6 +132,38 @@ func (o *FormAction) SetExpression(v string) {
 	o.Expression = v
 }
 
+// GetTrigger returns the Trigger field value if set, zero value otherwise.
+func (o *FormAction) GetTrigger() string {
+	if o == nil || IsNil(o.Trigger) {
+		var ret string
+		return ret
+	}
+	return *o.Trigger
+}
+
+// GetTriggerOk returns a tuple with the Trigger field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *FormAction) GetTriggerOk() (*string, bool) {
+	if o == nil || IsNil(o.Trigger) {
+		return nil, false
+	}
+	return o.Trigger, true
+}
+
+// HasTrigger returns a boolean if a field has been set.
+func (o *FormAction) HasTrigger() bool {
+	if o != nil && !IsNil(o.Trigger) {
+		return true
+	}
+
+	return false
+}
+
+// SetTrigger gets a reference to the given string and assigns it to the Trigger field.
+func (o *FormAction) SetTrigger(v string) {
+	o.Trigger = &v
+}
+
 func (o FormAction) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -134,8 +175,13 @@ func (o FormAction) MarshalJSON() ([]byte, error) {
 func (o FormAction) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["id"] = o.Id
-	toSerialize["label"] = o.Label
+	if !IsNil(o.Label) {
+		toSerialize["label"] = o.Label
+	}
 	toSerialize["expression"] = o.Expression
+	if !IsNil(o.Trigger) {
+		toSerialize["trigger"] = o.Trigger
+	}
 	return toSerialize, nil
 }
 
@@ -145,7 +191,6 @@ func (o *FormAction) UnmarshalJSON(data []byte) (err error) {
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
 		"id",
-		"label",
 		"expression",
 	}
 

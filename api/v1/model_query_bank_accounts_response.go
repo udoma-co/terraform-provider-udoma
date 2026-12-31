@@ -27,7 +27,7 @@ type QueryBankAccountsResponse struct {
 	Total        *int32        `json:"total,omitempty"`
 	// total number of bank accounts matching the query, ignoring limit and offset
 	TotalCount *int64 `json:"total_count,omitempty"`
-	// Whether a bank connection of the account has an expired or revoked consent, also among the bank accounts the query doesn't return.
+	// Whether a bank connection of the account has a pending, expired or revoked consent, also among the bank accounts the query doesn't return.
 	InactiveBankConsents *bool `json:"inactive_bank_consents,omitempty"`
 }
 

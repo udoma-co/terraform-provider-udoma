@@ -141,6 +141,7 @@ type CustomFormActionModel struct {
 	ID         types.String `tfsdk:"id"`
 	Label      types.Map    `tfsdk:"label"`
 	Expression types.String `tfsdk:"expression"`
+	Trigger    types.String `tfsdk:"trigger"`
 }
 
 func CustomFormNestedSchema() map[string]schema.Attribute {
@@ -168,7 +169,7 @@ func CustomFormNestedSchema() map[string]schema.Attribute {
 		"actions": schema.ListNestedAttribute{
 			Optional:     true,
 			NestedObject: customFormActionNestedSchema(),
-			Description:  "The buttons that run a script and put its result into the form",
+			Description:  "The scripts that put their result into the form, started by a button or by changing an input",
 		},
 	}
 }
@@ -449,16 +450,20 @@ func customFormActionNestedSchema() schema.NestedAttributeObject {
 		Attributes: map[string]schema.Attribute{
 			"id": schema.StringAttribute{
 				Required:    true,
-				Description: "the ID of the action, used to reference it in the form with the ref_type action",
+				Description: "the ID of the action, used to reference its button in the form with the ref_type action",
 			},
 			"label": schema.MapAttribute{
-				Required:    true,
+				Optional:    true,
 				ElementType: types.StringType,
-				Description: "the text of the button, a map of values, where the key is the language",
+				Description: "the text of the button, a map of values, where the key is the language. Required without a trigger",
 			},
 			"expression": schema.StringAttribute{
 				Required:    true,
 				Description: "a JS expression that gets the form data as `data` and returns an object with the values to change",
+			},
+			"trigger": schema.StringAttribute{
+				Optional:    true,
+				Description: "the ID of an input. If set, the action has no button and runs when the user changes this input. The input must not be in a repeat group and the action must not be placed in the form",
 			},
 		},
 	}
@@ -827,23 +832,29 @@ func (validation *CustomFormValidationModel) fromApiResponse(resp *v1.FormValida
 }
 
 func (action *CustomFormActionModel) toApiRequest() *v1.FormAction {
-	return &v1.FormAction{
+	req := &v1.FormAction{
 		Id:         action.ID.ValueString(),
-		Label:      modelMapToStringMap(action.Label),
 		Expression: action.Expression.ValueString(),
+		Trigger:    action.Trigger.ValueStringPointer(),
 	}
+	if label := modelMapToStringMap(action.Label); label != nil {
+		req.Label = &label
+	}
+	return req
 }
 
 func (action *CustomFormActionModel) fromApiResponse(resp *v1.FormAction) (diags diag.Diagnostics) {
 
-	label := make(map[string]attr.Value)
-	for key, value := range resp.Label {
-		label[key] = types.StringValue(value)
-	}
-
 	action.ID = types.StringValue(resp.Id)
 	action.Expression = types.StringValue(resp.Expression)
-	action.Label, diags = types.MapValue(types.StringType, label)
+	action.Trigger = omittableStringValue(resp.Trigger, action.Trigger)
+
+	if resp.Label != nil {
+		action.Label, diags = types.MapValue(types.StringType, stringMapToValueMap(*resp.Label))
+	} else if action.Label.IsNull() || len(action.Label.Elements()) > 0 {
+		// an empty label that was explicitly configured is kept, because the API omits it
+		action.Label = types.MapNull(types.StringType)
+	}
 
 	return
 }

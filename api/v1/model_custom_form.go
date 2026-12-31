@@ -29,7 +29,7 @@ type CustomForm struct {
 	Inputs []FormInput `json:"inputs"`
 	// the slots that will be used to display custom content in the form
 	Slots []FormSlot `json:"slots,omitempty"`
-	// buttons that run a script on the backend and put its result into the form (only available in case forms)
+	// scripts that run on the backend and put their result into the form, started by a button or by changing an input (only available in case forms)
 	Actions []FormAction `json:"actions,omitempty"`
 	// the validations that will be performed on the data provided by the user
 	Validations []FormValidation `json:"validations,omitempty"`
