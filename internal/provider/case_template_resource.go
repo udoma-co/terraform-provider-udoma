@@ -57,6 +57,7 @@ type CaseTemplateModel struct {
 	IncludeAiPriorityAssessment types.Bool         `tfsdk:"include_ai_priority_assessment"`
 	IncludeAiSummary            types.Bool         `tfsdk:"include_ai_summary"`
 	IsCatalogItem               types.Bool         `tfsdk:"is_catalog_item"`
+	RequireEmailConfirmation    types.Bool         `tfsdk:"require_email_confirmation"`
 	Version                     types.Int32        `tfsdk:"version"`
 }
 
@@ -177,6 +178,10 @@ func (r *CaseTemplate) Schema(ctx context.Context, req resource.SchemaRequest, r
 			"include_ai_summary": schema.BoolAttribute{
 				Optional:    true,
 				Description: "If true, an AI-generated summary of the submitted case data will be included in the new case notification email sent to the property manager.",
+			},
+			"require_email_confirmation": schema.BoolAttribute{
+				Optional:    true,
+				Description: "If true, the reporter of a case raised from a public form or by phone has to confirm it through a link sent to their email address, before the property manager is notified and any automatic actions are executed.",
 			},
 			"is_catalog_item": schema.BoolAttribute{
 				Computed:    true,
@@ -389,6 +394,7 @@ func (model *CaseTemplateModel) fromAPI(template *api.CaseTemplate) error {
 	model.Icon = omittableStringValue(template.Icon, model.Icon)
 	model.IncludeAiPriorityAssessment = omittableBooleanValue(template.IncludeAiPriorityAssessment, model.IncludeAiPriorityAssessment)
 	model.IncludeAiSummary = omittableBooleanValue(template.IncludeAiSummary, model.IncludeAiSummary)
+	model.RequireEmailConfirmation = omittableBooleanValue(template.RequireEmailConfirmation, model.RequireEmailConfirmation)
 	model.AiHint = omittableStringValue(template.AiHint, model.AiHint)
 	model.Version = types.Int32PointerValue(template.Version)
 	model.IsCatalogItem = types.BoolPointerValue(template.IsCatalogItem)
@@ -470,6 +476,7 @@ func (model *CaseTemplateModel) toAPIRequest() (api.CreateOrUpdateCaseTemplateRe
 		Icon:                        model.Icon.ValueStringPointer(),
 		IncludeAiPriorityAssessment: model.IncludeAiPriorityAssessment.ValueBoolPointer(),
 		IncludeAiSummary:            model.IncludeAiSummary.ValueBoolPointer(),
+		RequireEmailConfirmation:    model.RequireEmailConfirmation.ValueBoolPointer(),
 		AiHint:                      model.AiHint.ValueStringPointer(),
 		Version:                     model.Version.ValueInt32Pointer(),
 	}

@@ -27,6 +27,7 @@ const (
 	CASEACTIONENUM_CANCEL           CaseActionEnum = "CANCEL"
 	CASEACTIONENUM_CANCEL_WORK      CaseActionEnum = "CANCEL_WORK"
 	CASEACTIONENUM_COMMENT          CaseActionEnum = "COMMENT"
+	CASEACTIONENUM_CONFIRM          CaseActionEnum = "CONFIRM"
 	CASEACTIONENUM_FINISH_WORK      CaseActionEnum = "FINISH_WORK"
 	CASEACTIONENUM_SEND_REMINDER    CaseActionEnum = "SEND_REMINDER"
 	CASEACTIONENUM_OPEN             CaseActionEnum = "OPEN"
@@ -54,6 +55,7 @@ var AllowedCaseActionEnumEnumValues = []CaseActionEnum{
 	"CANCEL",
 	"CANCEL_WORK",
 	"COMMENT",
+	"CONFIRM",
 	"FINISH_WORK",
 	"SEND_REMINDER",
 	"OPEN",

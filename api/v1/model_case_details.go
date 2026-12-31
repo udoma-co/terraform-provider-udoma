@@ -19,7 +19,7 @@ import (
 // checks if the CaseDetails type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &CaseDetails{}
 
-// CaseDetails All details of a case, raised via a case report endpoint
+// CaseDetails All details of a case, raised via a case report endpoint. While the case has the status AWAITING_CONFIRMATION, only the ID, status and creation time of the case and the ID, label and icon of the template are set, together with the role of the case party.
 type CaseDetails struct {
 	Case     Case           `json:"case"`
 	Reporter *UserReference `json:"reporter,omitempty"`
