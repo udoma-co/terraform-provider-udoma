@@ -34,6 +34,7 @@ Resource represents a template for raising cases
 - `info_text` (Map of String) A longer introduction text, shown in the case specific reporting page
 - `label` (Map of String) The short label to be displayed on the reporting page
 - `name_expression` (String) The name expression used to generate the name of cases based on this template
+- `require_email_confirmation` (Boolean) If true, the reporter of a case raised from a public form or by phone has to confirm it through a link sent to their email address, before the property manager is notified and any automatic actions are executed.
 - `version` (Number) The version of the case template
 
 ### Read-Only

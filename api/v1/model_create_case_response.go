@@ -19,7 +19,8 @@ var _ MappedNullable = &CreateCaseResponse{}
 
 // CreateCaseResponse The data generated based on a new case requests
 type CreateCaseResponse struct {
-	Case       *Case   `json:"case,omitempty"`
+	Case *Case `json:"case,omitempty"`
+	// The code for the public case page. Not set if the reporter has to confirm their email address first (status AWAITING_CONFIRMATION): they only get it by email. The case has only an ID, status and creation time then.
 	AccessCode *string `json:"access_code,omitempty"`
 }
 

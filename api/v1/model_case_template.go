@@ -51,8 +51,10 @@ type CaseTemplate struct {
 	// If true, an AI-generated summary of the submitted case data will be included in the new case notification email sent to the property manager.
 	IncludeAiSummary *bool `json:"include_ai_summary,omitempty"`
 	// If true, AI will be used to automatically assess the priority of the newly  submitted case. High priority cases will have the notification email sent with high importance/priority.
-	IncludeAiPriorityAssessment *bool  `json:"include_ai_priority_assessment,omitempty"`
-	Version                     *int32 `json:"version,omitempty"`
+	IncludeAiPriorityAssessment *bool `json:"include_ai_priority_assessment,omitempty"`
+	// If true, the reporter of a case raised from a public form or by phone has to confirm it through a link sent to their email address. Until then the case has the status AWAITING_CONFIRMATION, the property manager is not notified and no automatic actions are executed. A reminder is sent after 24 hours. Cases raised by managers or logged-in users are not affected.
+	RequireEmailConfirmation *bool  `json:"require_email_confirmation,omitempty"`
+	Version                  *int32 `json:"version,omitempty"`
 	// A flag indicating whether the entity is deleted. If the entity is deleted, it should not be returned in the results of a query, but it is still kept in the database as it is referenced by other entities.
 	IsDeleted *bool `json:"is_deleted,omitempty"`
 	// A flag indicating whether the entity is published as a catalog item. Catalog items are defined once for the environment and are managed centrally, they cannot be edited from a customer account that has subscribed to them. The flag is derived from the catalog and is never set by the client.
@@ -575,6 +577,38 @@ func (o *CaseTemplate) SetIncludeAiPriorityAssessment(v bool) {
 	o.IncludeAiPriorityAssessment = &v
 }
 
+// GetRequireEmailConfirmation returns the RequireEmailConfirmation field value if set, zero value otherwise.
+func (o *CaseTemplate) GetRequireEmailConfirmation() bool {
+	if o == nil || IsNil(o.RequireEmailConfirmation) {
+		var ret bool
+		return ret
+	}
+	return *o.RequireEmailConfirmation
+}
+
+// GetRequireEmailConfirmationOk returns a tuple with the RequireEmailConfirmation field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *CaseTemplate) GetRequireEmailConfirmationOk() (*bool, bool) {
+	if o == nil || IsNil(o.RequireEmailConfirmation) {
+		return nil, false
+	}
+	return o.RequireEmailConfirmation, true
+}
+
+// HasRequireEmailConfirmation returns a boolean if a field has been set.
+func (o *CaseTemplate) HasRequireEmailConfirmation() bool {
+	if o != nil && !IsNil(o.RequireEmailConfirmation) {
+		return true
+	}
+
+	return false
+}
+
+// SetRequireEmailConfirmation gets a reference to the given bool and assigns it to the RequireEmailConfirmation field.
+func (o *CaseTemplate) SetRequireEmailConfirmation(v bool) {
+	o.RequireEmailConfirmation = &v
+}
+
 // GetVersion returns the Version field value if set, zero value otherwise.
 func (o *CaseTemplate) GetVersion() int32 {
 	if o == nil || IsNil(o.Version) {
@@ -717,6 +751,9 @@ func (o CaseTemplate) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.IncludeAiPriorityAssessment) {
 		toSerialize["include_ai_priority_assessment"] = o.IncludeAiPriorityAssessment
+	}
+	if !IsNil(o.RequireEmailConfirmation) {
+		toSerialize["require_email_confirmation"] = o.RequireEmailConfirmation
 	}
 	if !IsNil(o.Version) {
 		toSerialize["version"] = o.Version

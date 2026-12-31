@@ -33,6 +33,7 @@ func TestAccCaseTemplateResource(t *testing.T) {
 					resource.TestCheckResourceAttr("udoma_case_template.test", "info_text.en", "Test info text"),
 					resource.TestCheckResourceAttr("udoma_case_template.test", "confirmation_text.en", "Confirmation text"),
 					resource.TestCheckResourceAttr("udoma_case_template.test", "include_ai_summary", "false"),
+					resource.TestCheckResourceAttr("udoma_case_template.test", "require_email_confirmation", "true"),
 
 					// Verify custom_inputs
 					// TODO
@@ -128,6 +129,7 @@ func resourceDefinitionCaseTemplate(name, nameExpression string, version int32) 
 			en = "Confirmation text"
 		}
 		include_ai_summary = false
+		require_email_confirmation = true
 	}
 	`
 }
